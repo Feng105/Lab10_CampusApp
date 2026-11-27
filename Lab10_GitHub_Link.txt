@@ -1,0 +1,57 @@
+GitHub Repository
+=================
+
+Repository URL : https://github.com/Feng105/Lab10_CampusApp
+Branch         : master
+Latest commit  : 98b6e96  Lab 10 - ASP.NET Identity, roles and role based authorisation
+
+The commit above is the one that brings all the Lab 10 files in.
+
+Lab 10 has its own repository because it adds ASP.NET Identity to both projects
+(the Campus App and the week 10 OnlineStore tutorial). Labs 7 and 8 stay in
+https://github.com/Feng105/Lab7_CampusApp and Lab 9 in
+https://github.com/Feng105/Lab9_CampusApp.
+
+Repository contents
+-------------------
+README.md                - how to build and run both projects, and how to log in
+CampusApp.sln            - the Campus App (lab task)
+CampusApp/               - models, migrations, seed, controllers, views, Identity
+Tutorial/OnlineStore.sln
+Tutorial/OnlineStore/    - the tutorial demo, with Identity as well
+
+Lab 10 changes in CampusApp
+---------------------------
+Models/IdentityModels.cs, App_Start/IdentityConfig.cs
+    ApplicationUser, ApplicationDbContext, the user / sign in / role managers and
+    ApplicationDbInitializer, which seeds the Admin role and admin@CampusApp.com
+App_Start/Startup.Auth.cs
+    OwinStartup, four CreatePerOwinContext factories and the cookie middleware
+ViewModels/AccountViewModels.cs
+    Login, Register, Manage and Role view models
+Controllers/AccountController.cs
+    Login, Register, Manage and LogOff, no external providers
+Controllers/RolesAdminController.cs
+    role CRUD behind [Authorize(Roles = "Admin")]; Details counts the members
+Controllers/UsersAdminController.cs
+    user list, details and the role check boxes (remove all, then add the ticked)
+Controllers/AdminController.cs, Views/Admin/Index.cshtml
+    the admin hub with the two links
+Views/Account/*.cshtml, Views/Shared/_LoginPartial.cshtml
+    login / register / manage pages, and the Hello ... Log off block
+Views/RolesAdmin/*.cshtml, Views/UsersAdmin/*.cshtml
+    index, details, create, edit and delete for roles and for users
+Views/Shared/_Layout.cshtml
+    login partial, the Admin link rendered only for the Admin role, navbar fix
+Web.config
+    DefaultConnection for the Identity database, authentication mode None,
+    the FormsAuthentication module removed, OWIN binding redirects
+packages.config, CampusApp.csproj
+    eight Identity / OWIN packages, their references, the new views
+
+Lab 10 changes in Tutorial/OnlineStore
+--------------------------------------
+The same eight packages and the same controllers, views and Identity files, with
+the OnlineStore namespace and admin@myStore.com as the seeded administrator.
+
+The .mdf databases, bin, obj and packages folders are not committed.

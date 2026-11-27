@@ -302,7 +302,7 @@ Navigating to `/RolesAdmin`, `/UsersAdmin` or `/Admin` while signed out redirect
 
 - `packages/`, `bin/`, `obj/` and the generated `.mdf` database are not committed; NuGet restore and the first run recreate them.
 - The connection string lives in the root `Web.config`, under the name `CampusContext`, which is the name passed to `base(...)` in `CampusContext`.
-- Lab 9 is published at https://github.com/Feng105/Lab9_CampusApp; the earlier Labs 7 and 8 live in https://github.com/Feng105/Lab7_CampusApp.
+- Lab 10 is published at https://github.com/Feng105/Lab10_CampusApp; Lab 9 lives in https://github.com/Feng105/Lab9_CampusApp and Labs 7 and 8 in https://github.com/Feng105/Lab7_CampusApp.
 
 ## Tutorial project (week 10 demo)
 
