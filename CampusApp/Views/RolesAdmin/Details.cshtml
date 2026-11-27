@@ -1,0 +1,33 @@
+@model Microsoft.AspNet.Identity.EntityFramework.IdentityRole
+@{
+    ViewBag.Title = "Role Details";
+}
+
+<h2>@ViewBag.Title</h2>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">
+            @Html.DisplayNameFor(model => model.Name)
+        </dt>
+        <dd class="col-sm-9">
+            @Html.DisplayFor(model => model.Name)
+        </dd>
+    </dl>
+    <h4>List of users in this role</h4>
+    @if (ViewBag.UserCount == 0)
+    {
+        <hr />
+        <p>No users found in this role.</p>
+    }
+    <ul>
+        @foreach (var item in ViewBag.Users)
+        {
+            <li>@item.UserName</li>
+        }
+    </ul>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

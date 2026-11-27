@@ -1,0 +1,26 @@
+@model CampusApp.Models.ApplicationUser
+@{
+    ViewBag.Title = "Delete User";
+}
+
+<h2>Delete User</h2>
+<h3>Are you sure you want to delete this user?</h3>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">User name</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.UserName)</dd>
+
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="form-actions no-color">
+            <input type="submit" value="Delete" class="btn btn-danger" /> |
+            @Html.ActionLink("Back to List", "Index")
+        </div>
+    }
+</div>

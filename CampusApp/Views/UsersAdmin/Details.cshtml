@@ -1,0 +1,28 @@
+@model CampusApp.Models.ApplicationUser
+@{
+    ViewBag.Title = "User Details";
+}
+
+<h2>@ViewBag.Title</h2>
+<div>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">User name</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.UserName)</dd>
+
+        <dt class="col-sm-3">Email</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Email)</dd>
+    </dl>
+
+    <h4>Roles of this user</h4>
+    <ul>
+        @foreach (var role in ViewBag.Roles)
+        {
+            <li>@role</li>
+        }
+    </ul>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.Id }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>
